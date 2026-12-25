@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Dodol Mangga Barokah — Oleh-oleh khas Indramayu dari mangga lokal matang sempurna. Tersedia berbagai varian dodol, keripik, manisan, selai, dan paket hampers." />
+  <meta name="theme-color" content="#FDF6EC" />
+  <title>Dodol Mangga Barokah — Oleh-Oleh Khas Indramayu</title>
+
+  <!-- Favicon inline SVG sederhana bertema mangga hangat -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%238B261D'/%3E%3Ctext x='50%25' y='56%25' font-family='Georgia,serif' font-style='italic' font-size='34' font-weight='bold' fill='%23FDF6EC' text-anchor='middle' dominant-baseline='middle'%3EB.%3C/text%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Playfair Display (Serif klasik) & Plus Jakarta Sans (UI bersih) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN dengan konfigurasi palet merek -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: {
+              DEFAULT: '#FDF6EC',
+              alt: '#F7ECDD',
+              surface: '#FFFBF5'
+            },
+            maroon: {
+              DEFAULT: '#8B261D',
+              dark: '#6E1C15',
+              light: '#A8382D'
+            },
+            mango: {
+              DEFAULT: '#D9822B',
+              light: '#F2B86B'
+            },
+            ink: {
+              DEFAULT: '#2B1E19',
+              muted: '#655249'
+            },
+            borderWarm: '#E8D9C5'
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Stylesheet kustom -->
+  <link rel="stylesheet" href="src/css/style.css" />
+</head>
+<body class="bg-cream text-ink bg-warm-grain antialiased selection:bg-mango/25 selection:text-ink">
+
+  <!-- Skip link aksesibilitas -->
+  <a href="#katalog" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-full focus:bg-maroon focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-cream">
+    Lewati ke katalog produk
+  </a>
+
+  <!-- ======================================================================
+       1. NAVBAR (Sticky & Minimalis)
+       ====================================================================== -->
+  <header id="navbar" class="sticky top-0 z-40 border-b border-transparent transition-all duration-300">
+    <div class="mx-auto flex h-20 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <!-- Logo teks -->
+      <a href="#beranda" class="font-serif text-2xl font-bold tracking-tight text-ink sm:text-[26px]" aria-label="Beranda Dodol Mangga Barokah">
+        Alma Tama Group<span class="italic text-maroon">.</span>
+      </a>
+
+      <!-- Menu navigasi desktop -->
+      <nav aria-label="Navigasi utama" class="hidden items-center gap-6 md:flex lg:gap-8">
+        <a href="#beranda" class="nav-link text-sm font-medium text-ink-muted transition-colors hover:text-maroon">Beranda</a>
+        <a href="#katalog" class="nav-link text-sm font-medium text-ink-muted transition-colors hover:text-maroon">Katalog</a>
+        <a href="#cerita" class="nav-link text-sm font-medium text-ink-muted transition-colors hover:text-maroon">Cerita Kami</a>
+        <a href="#legalitas" class="nav-link text-sm font-medium text-ink-muted transition-colors hover:text-maroon">Legalitas</a>
+        <a href="#cara-pesan" class="nav-link text-sm font-medium text-ink-muted transition-colors hover:text-maroon">Cara Pesan</a>
+      </nav>
+
+      <!-- CTA Desktop & Tombol Menu Mobile -->
+      <div class="flex items-center gap-2.5">
+        <a
+          id="navWaBtn"
+          href="https://wa.me/6283150668613?text=Halo%20Dodol%20Mangga%20Barokah%2C%20saya%20ingin%20bertanya%20tentang%20produk%20oleh-olehnya."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 rounded-full bg-maroon px-4 py-2 text-xs font-semibold text-cream-surface shadow-sm transition hover:bg-maroon-dark sm:px-5 sm:py-2.5 sm:text-sm"
+        >
+          <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.46 0 .09 5.37.09 11.97c0 2.11.55 4.17 1.6 5.99L0 24l6.22-1.63a11.94 11.94 0 0 0 5.84 1.49h.01c6.6 0 11.97-5.37 11.97-11.97 0-3.2-1.25-6.2-3.52-8.41ZM12.07 21.84h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.69.97.99-3.6-.23-.37a9.87 9.87 0 0 1-1.52-5.28c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.87-9.94 9.87Zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.6.13-.13.3-.35.44-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/>
+          </svg>
+          <span>Pesan WA</span>
+        </a>
+
+        <!-- Toggle menu mobile -->
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-borderWarm bg-cream-surface text-ink transition hover:border-maroon hover:text-maroon md:hidden"
+          aria-label="Buka menu navigasi"
+          aria-expanded="false"
+          aria-controls="mobileMenu"
+        >
+          <svg id="menuIconOpen" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+          <svg id="menuIconClose" class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6 6 18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Drawer Navigasi Mobile -->
+    <div id="mobileMenu" class="hidden border-t border-borderWarm bg-cream-surface/95 backdrop-blur-md md:hidden">
+      <nav aria-label="Navigasi mobile" class="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-4">
+        <a href="#beranda" class="mobile-nav-link rounded-xl px-4 py-3 text-sm font-medium text-ink transition hover:bg-cream-alt hover:text-maroon">Beranda</a>
+        <a href="#katalog" class="mobile-nav-link rounded-xl px-4 py-3 text-sm font-medium text-ink transition hover:bg-cream-alt hover:text-maroon">Katalog Produk</a>
+        <a href="#cerita" class="mobile-nav-link rounded-xl px-4 py-3 text-sm font-medium text-ink transition hover:bg-cream-alt hover:text-maroon">Cerita Kami</a>
+        <a href="#legalitas" class="mobile-nav-link rounded-xl px-4 py-3 text-sm font-medium text-ink transition hover:bg-cream-alt hover:text-maroon">Legalitas</a>
+        <a href="#cara-pesan" class="mobile-nav-link rounded-xl px-4 py-3 text-sm font-medium text-ink transition hover:bg-cream-alt hover:text-maroon">Cara Pesan</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================================================================
+         2. HERO SECTION (Above the Fold)
+         ====================================================================== -->
+    <section id="beranda" class="relative overflow-hidden pb-16 pt-8 sm:pb-24 sm:pt-12 lg:pb-28 lg:pt-14">
+      <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8">
+        <!-- Kolom kiri: Copy & CTA -->
+        <div class="lg:col-span-6">
+          <div class="animate-hero inline-flex items-center gap-2 rounded-full border border-mango/35 bg-mango/10 px-4 py-1.5 text-[11px] font-semibold tracking-[0.14em] text-maroon uppercase sm:text-xs">
+            <span aria-hidden="true" class="text-mango">✦</span>
+            <span>Oleh-oleh khas Indramayu</span>
+          </div>
+
+          <h1 class="animate-hero animate-hero-delay-1 mt-6 font-serif text-[2.85rem] font-semibold leading-[1.06] tracking-tight text-ink sm:text-6xl lg:text-[4.25rem]">
+            Dodol Mangga,<br />
+            <span class="italic font-semibold text-maroon">Barokah.</span>
+          </h1>
+
+          <p class="animate-hero animate-hero-delay-2 mt-6 max-w-xl text-base leading-relaxed text-ink-muted sm:text-[17px]">
+            Berawal dari mangga Indramayu yang matang sempurna, setiap potong Dodol Mangga Barokah dimasak perlahan hingga legit dan lumer—menghadirkan kehangatan tradisi sebagai oleh-oleh istimewa.
+          </p>
+
+          <!-- Tombol CTA -->
+          <div class="animate-hero animate-hero-delay-3 mt-8 flex flex-wrap items-center gap-3.5">
+            <a
+              href="#katalog"
+              class="inline-flex items-center gap-2 rounded-full bg-maroon px-6 py-3.5 text-sm font-semibold text-cream-surface shadow-sm transition hover:-translate-y-0.5 hover:bg-maroon-dark sm:px-7"
+            >
+              <span>Lihat pilihan camilan</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+            <a
+              href="#cara-pesan"
+              class="inline-flex items-center gap-2 rounded-full border border-ink/25 bg-transparent px-6 py-3.5 text-sm font-semibold text-ink transition hover:border-maroon hover:bg-maroon/5 hover:text-maroon sm:px-7"
+            >
+              <span>Cara pesan</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <!-- Ringkasan singkat kepercayaan pelanggan -->
+          <div class="animate-hero animate-hero-delay-3 mt-10 flex flex-wrap items-center gap-x-8 gap-y-4 border-t border-borderWarm pt-6">
+            <div>
+              <p class="font-serif text-xl font-bold text-ink sm:text-2xl">Original</p>
+              <p class="text-xs text-ink-muted">Resep khas andalan</p>
+            </div>
+            <div class="h-8 w-px bg-borderWarm" aria-hidden="true"></div>
+            <div>
+              <p class="font-serif text-xl font-bold text-ink sm:text-2xl">100%</p>
+              <p class="text-xs text-ink-muted">Mangga lokal pilihan</p>
+            </div>
+            <div class="h-8 w-px bg-borderWarm" aria-hidden="true"></div>
+            <div>
+              <p class="font-serif text-xl font-bold text-ink sm:text-2xl">3 Bulan</p>
+              <p class="text-xs text-ink-muted">Tahan di suhu ruang</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kolom kanan: Visual produk/mangga -->
+        <div class="relative lg:col-span-6">
+          <!-- Lingkaran dekoratif hangat di belakang foto -->
+          <div class="pointer-events-none absolute -right-8 -top-8 h-56 w-56 rounded-full bg-mango/15 blur-2xl" aria-hidden="true"></div>
+          <div class="pointer-events-none absolute -bottom-10 -left-8 h-56 w-56 rounded-full bg-maroon/10 blur-2xl" aria-hidden="true"></div>
+
+          <div class="animate-hero animate-hero-delay-2 relative mx-auto max-w-md lg:ml-auto lg:max-w-[460px]">
+            <div class="overflow-hidden rounded-[2rem] border border-borderWarm bg-cream-surface p-2.5 shadow-[0_24px_60px_-20px_rgba(43,30,25,0.22)] sm:p-3">
+              <div class="overflow-hidden rounded-[1.5rem] aspect-[4/5] bg-cream-alt">
+                <img
+                  src="src/assets/images/dodol-4.jpeg"
+                  alt="Irisan mangga Indramayu matang segar dan potongan dodol mangga Barokah yang legit berwarna kuning keemasan di piring keramik"
+                  class="h-full w-full object-cover"
+                  fetchpriority="high"
+                  width="640"
+                  height="800"
+                />
+              </div>
+            </div>
+
+            <!-- Kartu kecil floating info produk favorit -->
+            <div class="float-gentle absolute -bottom-4 left-3 right-3 rounded-2xl border border-borderWarm bg-cream-surface/95 p-3.5 shadow-lg backdrop-blur-sm sm:bottom-6 sm:-left-8 sm:right-auto sm:max-w-[240px]">
+              <div class="flex items-center gap-3">
+                <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-mango/15 text-maroon">
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 2l2.6 5.26L20 8.05l-4 3.9.94 5.5L12 14.8l-4.94 2.65L8 11.95l-4-3.9 5.4-.79L12 2z"/>
+                  </svg>
+                </div>
+                <div class="min-w-0">
+                  <p class="text-[11px] font-semibold tracking-wider text-mango uppercase">Paling Dicari</p>
+                  <p class="truncate text-sm font-semibold text-ink">Dodol Mangga 200g</p>
+                  <p class="text-xs text-ink-muted">Mulai Rp 15.000 · Ready Stock</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. HIGHLIGHT & FILTER KATALOG MULTI-PRODUK (#katalog)
+         ====================================================================== -->
+    <section id="katalog" class="border-t border-borderWarm/70 bg-cream-alt/45 py-16 sm:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <!-- Header seksi katalog -->
+        <div class="reveal flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div class="max-w-xl">
+            <p class="text-xs font-semibold tracking-[0.16em] text-mango uppercase">Produk Unggulan</p>
+            <h2 class="mt-2 font-serif text-3xl font-semibold leading-tight text-ink sm:text-4xl">
+              Dodol Mangga <span class="italic text-maroon">Original</span>
+            </h2>
+            <p class="mt-3 text-sm leading-relaxed text-ink-muted sm:text-base">
+              Oleh-oleh andalan khas Indramayu yang dimasak perlahan hingga legit dan lumer. Klik kartu produk untuk melihat komposisi, penyimpanan, dan pesan via WhatsApp.
+            </p>
+          </div>
+          <p id="catalogSummary" class="shrink-0 text-sm font-medium text-ink-muted" aria-live="polite">
+            Memuat produk...
+          </p>
+        </div>
+
+        <!-- Baris Filter Kategori & Pencarian (otomatis tersembunyi bila hanya 1 produk) -->
+        <div id="filterBar" class="reveal mt-8 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+          <!-- Tab filter kategori -->
+          <div id="categoryTabs" role="group" aria-label="Filter kategori produk" class="no-scrollbar flex gap-2 overflow-x-auto pb-1">
+            <!-- Dirender dinamis oleh JS dari products.json -->
+          </div>
+
+          <!-- Kotak pencarian ringan -->
+          <div class="relative w-full lg:w-72">
+            <label for="searchInput" class="sr-only">Cari produk berdasarkan nama</label>
+            <svg class="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"/>
+              <path d="m20 20-3.5-3.5"/>
+            </svg>
+            <input
+              id="searchInput"
+              type="search"
+              placeholder="Cari dodol, keripik, hampers..."
+              autocomplete="off"
+              class="w-full rounded-full border border-borderWarm bg-cream-surface py-2.5 pl-11 pr-10 text-sm text-ink placeholder:text-ink-muted/70 transition focus:border-maroon focus:outline-none focus:ring-2 focus:ring-maroon/15"
+            />
+            <button
+              id="clearSearchBtn"
+              type="button"
+              class="hidden absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-1 text-ink-muted transition hover:bg-cream-alt hover:text-maroon"
+              aria-label="Hapus kata pencarian"
+            >
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <path d="M6 6l12 12M18 6 6 18"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Grid Kartu Produk -->
+        <div
+          id="productGrid"
+          class="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+          aria-live="polite"
+        >
+          <!-- Kartu produk dirender secara aman oleh src/js/app.js menggunakan createElement & textContent -->
+        </div>
+
+        <!-- Empty State jika pencarian tidak ditemukan -->
+        <div id="emptyState" class="hidden mt-12 rounded-2xl border border-dashed border-borderWarm bg-cream-surface px-6 py-14 text-center">
+          <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-mango/15 text-maroon">
+            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"/>
+              <path d="m20 20-3.5-3.5"/>
+            </svg>
+          </div>
+          <h3 class="mt-4 font-serif text-xl font-semibold text-ink">Produk tidak ditemukan</h3>
+          <p id="emptyStateText" class="mx-auto mt-2 max-w-md text-sm text-ink-muted">
+            Coba kata kunci lain atau pilih kategori Semua untuk melihat seluruh koleksi oleh-oleh kami.
+          </p>
+          <button
+            id="resetFilterBtn"
+            type="button"
+            class="mt-6 inline-flex items-center rounded-full border border-maroon px-5 py-2 text-sm font-semibold text-maroon transition hover:bg-maroon hover:text-cream-surface"
+          >
+            Tampilkan semua produk
+          </button>
+        </div>
+
+        <!-- Banner pemesanan kustom / grosir -->
+        <div class="reveal mt-12 flex flex-col items-start justify-between gap-4 rounded-2xl border border-borderWarm bg-cream-surface p-6 sm:flex-row sm:items-center sm:p-7">
+          <div>
+            <p class="font-serif text-lg font-semibold text-ink sm:text-xl">Butuh hampers acara kantor atau oleh-oleh jumlah besar?</p>
+            <p class="mt-1 text-sm text-ink-muted">Kami melayani pesanan kustom isi box, kartu ucapan, dan harga khusus untuk rombongan wisata.</p>
+          </div>
+          <a
+            id="bulkWaBtn"
+            href="https://wa.me/6283150668613?text=Halo%20Dodol%20Mangga%20Barokah%2C%20saya%20tertarik%20pesan%20Dodol%20Mangga%20Original%20dalam%20jumlah%20besar."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="shrink-0 inline-flex items-center gap-2 rounded-full bg-maroon px-5 py-2.5 text-sm font-semibold text-cream-surface transition hover:bg-maroon-dark"
+          >
+            <span>Tanya via WhatsApp</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. CERITA KAMI & NILAI JUAL (#cerita)
+         ====================================================================== -->
+    <section id="cerita" class="py-16 sm:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="grid items-center gap-12 lg:grid-cols-12">
+          <!-- Foto cerita dapur -->
+          <div class="reveal lg:col-span-6">
+            <div class="relative">
+              <div class="overflow-hidden rounded-[2rem] border border-borderWarm bg-cream-surface p-2.5 shadow-[0_20px_50px_-22px_rgba(43,30,25,0.2)]">
+                <div class="overflow-hidden rounded-[1.5rem] aspect-[4/3] bg-cream-alt">
+                  <img
+                    src="src/assets/images/dodol-5.jpeg"
+                    alt="Keranjang mangga Indramayu segar yang matang sempurna di samping kuali masak berisi olahan sari mangga keemasan"
+                    class="h-full w-full object-cover"
+                    loading="lazy"
+                    width="800"
+                    height="600"
+                  />
+                </div>
+              </div>
+              <!-- Dekorasi badge tahun / tradisi -->
+              <div class="absolute -bottom-5 right-4 rounded-2xl border border-borderWarm bg-maroon px-5 py-3.5 text-cream-surface shadow-lg sm:right-6">
+                <p class="font-serif text-xl font-bold leading-none italic">Oleh - oleh khas</p>
+                <p class="mt-1 text-[11px] tracking-wider text-cream/85 uppercase">Kota Mangga · Sejak 1970</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Storytelling teks -->
+          <div class="reveal lg:col-span-6">
+            <p class="text-xs font-semibold tracking-[0.16em] text-mango uppercase">Cerita Kami</p>
+            <h2 class="mt-2 font-serif text-3xl font-semibold leading-tight text-ink sm:text-4xl">
+              Rasa hangat dari <span class="italic text-maroon">kebun mangga</span> terbaik Indramayu
+            </h2>
+            <div class="mt-5 space-y-4 text-sm leading-relaxed text-ink-muted sm:text-base">
+              <p>
+                Indramayu dikenal luas sebagai tanah penghasil mangga harum manis dan Gedong Gincu yang manisnya alami. Dari melimpahnya hasil panen lokal inilah <strong>Dodol Mangga Barokah</strong> lahir—membawa semangat berinovasi agar kelezatan mangga bisa dinikmati kapan pun.
+              </p>
+              <p>
+                Setiap produk kami olah dengan sabar dan teliti: daging mangga pilihan diolah dan dimasak perlahan di api terjaga hingga mengental sempurna, menghasilkan tekstur legit, lembut, dan harum bagi setiap penikmatnya.
+              </p>
+            </div>
+
+            <!-- 4 Kartu Keunggulan Ringkas -->
+            <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div class="rounded-2xl border border-borderWarm bg-cream-surface p-4">
+                <div class="flex h-9 w-9 items-center justify-center rounded-full bg-mango/15 text-maroon">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 22c4-4 8-7.5 8-12a8 8 0 1 0-16 0c0 4.5 4 8 8 12z"/>
+                    <circle cx="12" cy="10" r="2.5"/>
+                  </svg>
+                </div>
+                <h3 class="mt-3 text-sm font-bold text-ink">Bahan Mangga Lokal</h3>
+                <p class="mt-1 text-xs leading-relaxed text-ink-muted">Dengan mangga pilihan saat tingkat kematangan terbaik.</p>
+              </div>
+
+              <div class="rounded-2xl border border-borderWarm bg-cream-surface p-4">
+                <div class="flex h-9 w-9 items-center justify-center rounded-full bg-mango/15 text-maroon">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+                    <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+                  </svg>
+                </div>
+                <h3 class="mt-3 text-sm font-bold text-ink">Tanpa Pemanis Buatan</h3>
+                <p class="mt-1 text-xs leading-relaxed text-ink-muted">Manis legit berasal dari buah asli, gula pasir murni, dan gurihnya kelapa.</p>
+              </div>
+
+              <div class="rounded-2xl border border-borderWarm bg-cream-surface p-4">
+                <div class="flex h-9 w-9 items-center justify-center rounded-full bg-mango/15 text-maroon">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    <path d="m9 12 2 2 4-4"/>
+                  </svg>
+                </div>
+                <h3 class="mt-3 text-sm font-bold text-ink">Kemasan Rapi &amp; Higienis</h3>
+                <p class="mt-1 text-xs leading-relaxed text-ink-muted">Diproduksi bersih dan dikemas kedap udara agar aman dikirim ke luar kota.</p>
+              </div>
+
+              <div class="rounded-2xl border border-borderWarm bg-cream-surface p-4">
+                <div class="flex h-9 w-9 items-center justify-center rounded-full bg-mango/15 text-maroon">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="20 12 20 22 4 22 4 12"/>
+                    <rect width="20" height="5" x="2" y="7"/>
+                    <line x1="12" x2="12" y1="22" y2="7"/>
+                    <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/>
+                    <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>
+                  </svg>
+                </div>
+                <h3 class="mt-3 text-sm font-bold text-ink">Cocok untuk Oleh-Oleh</h3>
+                <p class="mt-1 text-xs leading-relaxed text-ink-muted">Tampilan bersih dan modern, pantas dibawa untuk buah tangan maupun hantaran spesial.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4B. LEGALITAS & SERTIFIKASI (#legalitas)
+         Setiap kartu cukup berisi: foto sertifikat, jenis sertifikat, dan deskripsi.
+         Ganti src gambar di folder src/assets/legalitas/ dengan foto sertifikat asli.
+         ====================================================================== -->
+    <section id="legalitas" class="border-t border-borderWarm/70 bg-cream-surface/75 py-16 sm:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal mx-auto max-w-2xl text-center">
+          <p class="text-xs font-semibold tracking-[0.16em] text-mango uppercase">Jaminan Keamanan &amp; Mutu</p>
+          <h2 class="mt-2 font-serif text-3xl font-semibold text-ink sm:text-4xl">
+            Legalitas &amp; <span class="italic text-maroon">sertifikasi resmi</span>
+          </h2>
+          <p class="mt-3 text-sm leading-relaxed text-ink-muted sm:text-base">
+            Klik foto sertifikat untuk melihat pratinjau ukuran besar.
+          </p>
+        </div>
+
+        <!-- Grid Kartu Legalitas -->
+        <div class="reveal mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <!-- Kartu 1: Sertifikasi Halal -->
+          <article class="card-warm group flex flex-col overflow-hidden rounded-2xl">
+            <button
+              type="button"
+              class="cert-card-trigger relative block aspect-[3/4] w-full overflow-hidden bg-cream-alt text-left"
+              data-cert-title="Sertifikasi Halal"
+              data-cert-desc="Menjamin seluruh bahan baku dan proses produksi mengikuti standar halal untuk kenyamanan seluruh konsumen."
+              data-cert-img="src/assets/legalitas/halal.jpeg"
+              aria-label="Perbesar foto Sertifikasi Halal"
+            >
+              <img
+                src="src/assets/legalitas/halal.jpeg"
+                alt="Foto sertifikat Halal Dodol Mangga Barokah"
+                class="product-img h-full w-full object-cover"
+                loading="lazy"
+              />
+              <span class="pointer-events-none absolute bottom-3 right-3 rounded-full bg-ink/75 px-3 py-1 text-[11px] font-medium text-cream-surface opacity-90 backdrop-blur-sm transition group-hover:bg-maroon">
+                Perbesar
+              </span>
+            </button>
+            <div class="flex flex-1 flex-col p-5">
+              <h3 class="font-serif text-xl font-semibold text-ink">Sertifikasi Halal</h3>
+              <p class="mt-2 text-xs leading-relaxed text-ink-muted">
+                Menjamin seluruh bahan baku dan proses produksi mengikuti standar halal untuk kenyamanan seluruh konsumen.
+              </p>
+            </div>
+          </article>
+
+          <!-- Kartu 2: SPP-IRT -->
+          <article class="card-warm group flex flex-col overflow-hidden rounded-2xl">
+            <button
+              type="button"
+              class="cert-card-trigger relative block aspect-[3/4] w-full overflow-hidden bg-cream-alt text-left"
+              data-cert-title="SPP-IRT"
+              data-cert-desc="Izin produksi pangan industri rumah tangga dari Dinas Kesehatan dengan standar kebersihan dan pengemasan pangan."
+              data-cert-img="src/assets/legalitas/sertifikat-pirt.svg"
+              aria-label="Perbesar foto sertifikat SPP-IRT"
+            >
+              <img
+                src="src/assets/legalitas/sertifikat-pirt.svg"
+                alt="Foto sertifikat SPP-IRT Dodol Mangga Barokah"
+                class="product-img h-full w-full object-cover"
+                loading="lazy"
+              />
+              <span class="pointer-events-none absolute bottom-3 right-3 rounded-full bg-ink/75 px-3 py-1 text-[11px] font-medium text-cream-surface opacity-90 backdrop-blur-sm transition group-hover:bg-maroon">
+                Perbesar
+              </span>
+            </button>
+            <div class="flex flex-1 flex-col p-5">
+              <h3 class="font-serif text-xl font-semibold text-ink">SPP-IRT</h3>
+              <p class="mt-2 text-xs leading-relaxed text-ink-muted">
+                Izin produksi pangan industri rumah tangga dari Dinas Kesehatan dengan standar kebersihan dan pengemasan pangan.
+              </p>
+            </div>
+          </article>
+          <!-- Kartu 3: NIB & Izin Usaha -->
+          <article class="card-warm group flex flex-col overflow-hidden rounded-2xl">
+            <button
+              type="button"
+              class="cert-card-trigger relative block aspect-[3/4] w-full overflow-hidden bg-cream-alt text-left"
+              data-cert-title="NIB &amp; Izin Usaha"
+              data-cert-desc="Identitas resmi usaha melalui OSS Republik Indonesia untuk mendukung kepercayaan pelanggan, reseller, dan instansi."
+              data-cert-img="src/assets/legalitas/nib.jpeg"
+              aria-label="Perbesar foto dokumen NIB dan Izin Usaha"
+            >
+              <img
+                src="src/assets/legalitas/nib.jpeg"
+                alt="Foto dokumen NIB dan Izin Usaha Dodol Mangga Barokah"
+                class="product-img h-full w-full object-cover"
+                loading="lazy"
+              />
+              <span class="pointer-events-none absolute bottom-3 right-3 rounded-full bg-ink/75 px-3 py-1 text-[11px] font-medium text-cream-surface opacity-90 backdrop-blur-sm transition group-hover:bg-maroon">
+                Perbesar
+              </span>
+            </button>
+            <div class="flex flex-1 flex-col p-5">
+              <h3 class="font-serif text-xl font-semibold text-ink">NIB &amp; Izin Usaha</h3>
+              <p class="mt-2 text-xs leading-relaxed text-ink-muted">
+                Identitas resmi usaha melalui OSS Republik Indonesia untuk mendukung kepercayaan pelanggan, reseller, dan instansi.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5. CARA PESAN & INFORMASI OPERASIONAL (#cara-pesan)
+         ====================================================================== -->
+    <section id="cara-pesan" class="border-t border-borderWarm/70 bg-cream-alt/55 py-16 sm:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal mx-auto max-w-2xl text-center">
+          <p class="text-xs font-semibold tracking-[0.16em] text-mango uppercase">Mudah &amp; Cepat</p>
+          <h2 class="mt-2 font-serif text-3xl font-semibold text-ink sm:text-4xl">
+            Tiga langkah <span class="italic text-maroon">pesan oleh-oleh</span>
+          </h2>
+          <p class="mt-3 text-sm text-ink-muted sm:text-base">
+            Tidak perlu registrasi atau checkout rumit. Pilih produk favorit Anda dan konfirmasi langsung dengan tim kami lewat WhatsApp.
+          </p>
+        </div>
+
+        <!-- 3 Langkah Pemesanan -->
+        <div class="reveal mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
+          <div class="rounded-2xl border border-borderWarm bg-cream-surface p-6">
+            <div class="flex h-10 w-10 items-center justify-center rounded-full bg-maroon font-serif text-lg font-bold text-cream-surface">1</div>
+            <h3 class="mt-5 font-serif text-xl font-semibold text-ink">Pilih Produk</h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink-muted">
+              Jelajahi katalog di atas, klik <strong>Lihat Detail</strong> untuk membaca komposisi, lalu pilih varian ukuran dan jumlah yang diinginkan.
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-borderWarm bg-cream-surface p-6">
+            <div class="flex h-10 w-10 items-center justify-center rounded-full bg-mango font-serif text-lg font-bold text-cream-surface">2</div>
+            <h3 class="mt-5 font-serif text-xl font-semibold text-ink">Konfirmasi via WhatsApp</h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink-muted">
+              Tekan tombol <strong>Pesan via WhatsApp</strong>. Pesan otomatis terisi nama produk &amp; harga; tim kami segera mengecek stok dan ongkir.
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-borderWarm bg-cream-surface p-6">
+            <div class="flex h-10 w-10 items-center justify-center rounded-full bg-ink font-serif text-lg font-bold text-cream-surface">3</div>
+            <h3 class="mt-5 font-serif text-xl font-semibold text-ink">Kirim / Ambil di Toko</h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink-muted">
+              Setelah pembayaran terkonfirmasi, pesanan dikemas rapi untuk dikirim ke alamat Anda atau siap diambil langsung di outlet Indramayu.
+            </p>
+          </div>
+        </div>
+
+        <!-- Informasi Operasional & Peta Lokasi -->
+        <div class="reveal mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
+          <!-- Detail Toko -->
+          <div class="flex flex-col justify-between rounded-2xl border border-borderWarm bg-cream-surface p-6 sm:p-8 lg:col-span-5">
+            <div>
+              <h3 class="font-serif text-2xl font-semibold text-ink">Informasi Toko</h3>
+              <p class="mt-1.5 text-sm text-ink-muted">Kunjungi outlet kami di Legok, Kec. Lohbener, Kabupaten Indramayu.</p>
+
+              <dl class="mt-6 space-y-5 text-sm">
+                <div class="flex items-start gap-3.5">
+                  <div class="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-cream-alt text-maroon">
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="12" cy="12" r="9"/>
+                      <path d="M12 7v5l3 2"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <dt class="font-semibold text-ink">Jam Operasional</dt>
+                    <dd id="storeHours" class="mt-0.5 text-ink-muted">Setiap hari, 08.00 – 20.00 WIB</dd>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-3.5">
+                  <div class="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-cream-alt text-maroon">
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="1" y="3" width="15" height="13" rx="2"/>
+                      <path d="M16 8h4l3 3v5h-7V8z"/>
+                      <circle cx="5.5" cy="18.5" r="2.5"/>
+                      <circle cx="18.5" cy="18.5" r="2.5"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <dt class="font-semibold text-ink">Area Pengiriman</dt>
+                    <dd id="storeShipping" class="mt-0.5 text-ink-muted">Pengiriman seluruh Indonesia (JNE, J&amp;T, SiCepat, Paxel) &amp; pesan antar dalam kota Indramayu.</dd>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-3.5">
+                  <div class="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-cream-alt text-maroon">
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                      <circle cx="12" cy="10" r="3"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <dt class="font-semibold text-ink">Alamat Outlet</dt>
+                    <dd id="storeAddress" class="mt-0.5 text-ink-muted">H7PR+7F2, Jl. Suryanegara, Legok, Kec. Lohbener, Kabupaten Indramayu, Jawa Barat 45252</dd>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-3.5">
+                  <div class="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-mango/15 text-maroon">
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M3 9l1.5-5h15L21 9"/>
+                      <path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/>
+                      <path d="M5 12v8h14v-8"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <dt class="font-semibold text-ink">Tersedia Juga di</dt>
+                    <dd id="storePartners" class="mt-0.5 text-ink-muted">Tersedia juga di beberapa toko oleh-oleh khas Indramayu. Hubungi WhatsApp kami untuk informasi titik penjualan terdekat.</dd>
+                  </div>
+                </div>
+              </dl>
+            </div>
+
+            <div class="mt-7 pt-5 border-t border-borderWarm">
+              <a
+                href="https://www.google.com/maps/place/Mango+Dodol+industrial+house/@-6.4143719,108.2911312,21z/data=!4m6!3m5!1s0x2e6ec700085d6671:0x98fe748c2aeaabdd!8m2!3d-6.4143621!4d108.2911276!16s%2Fg%2F11z8tlqnls?entry=ttu&amp;g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 text-sm font-semibold text-maroon transition hover:text-maroon-dark"
+              >
+                <span>Buka petunjuk arah di Google Maps</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Placeholder Embed Peta Indramayu -->
+          <div class="overflow-hidden rounded-2xl border border-borderWarm bg-cream-surface p-2 lg:col-span-7">
+            <div class="relative h-72 w-full overflow-hidden rounded-xl bg-cream-alt sm:h-80 lg:h-full lg:min-h-[340px]">
+              <iframe
+                title="Peta lokasi Dodol Mangga Barokah di Legok, Lohbener, Indramayu"
+                src="https://www.openstreetmap.org/export/embed.html?bbox=108.2831%2C-6.4224%2C108.2991%2C-6.4064&amp;layer=mapnik&amp;marker=-6.4143621%2C108.2911276"
+                class="map-frame h-full w-full"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+              ></iframe>
+              <div class="pointer-events-none absolute bottom-3 left-3 rounded-full border border-borderWarm bg-cream-surface/95 px-3.5 py-1.5 text-xs font-semibold text-ink shadow-sm">
+                Legok, Lohbener, Indramayu
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       6. FOOTER
+       ====================================================================== -->
+  <footer class="border-t border-borderWarm bg-ink text-cream/90">
+    <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 gap-10 md:grid-cols-12">
+        <!-- Ringkasan merek -->
+        <div class="md:col-span-5">
+          <a href="#beranda" class="font-serif text-3xl font-bold tracking-tight text-cream-surface">
+            Barokah<span class="italic text-mango-light">.</span>
+          </a>
+          <p class="mt-4 max-w-sm text-sm leading-relaxed text-cream/75">
+            UMKM oleh-oleh khas Indramayu yang mengolah mangga lokal pilihan menjadi dodol lembut, camilan kering, dan paket hampers bernilai tradisi.
+          </p>
+        </div>
+
+        <!-- Tautan cepat -->
+        <div class="md:col-span-3">
+          <h3 class="text-xs font-semibold tracking-[0.16em] text-mango-light uppercase">Tautan Cepat</h3>
+          <ul class="mt-4 space-y-2.5 text-sm text-cream/80">
+            <li><a href="#beranda" class="transition hover:text-cream-surface">Beranda</a></li>
+            <li><a href="#katalog" class="transition hover:text-cream-surface">Katalog Produk</a></li>
+            <li><a href="#cerita" class="transition hover:text-cream-surface">Cerita Kami</a></li>
+            <li><a href="#legalitas" class="transition hover:text-cream-surface">Legalitas</a></li>
+            <li><a href="#cara-pesan" class="transition hover:text-cream-surface">Cara Pesan</a></li>
+          </ul>
+        </div>
+
+        <!-- Kontak & Media Sosial -->
+        <div class="md:col-span-4">
+          <h3 class="text-xs font-semibold tracking-[0.16em] text-mango-light uppercase">Hubungi Kami</h3>
+          <ul class="mt-4 space-y-3 text-sm text-cream/80">
+            <li>
+              <a
+                id="footerWaLink"
+                href="https://wa.me/6283150668613?text=Halo%20Dodol%20Mangga%20Barokah%2C%20saya%20ingin%20memesan%20oleh-oleh."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2.5 transition hover:text-cream-surface"
+              >
+                <span class="flex h-8 w-8 items-center justify-center rounded-full bg-cream/10 text-mango-light">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.46 0 .09 5.37.09 11.97c0 2.11.55 4.17 1.6 5.99L0 24l6.22-1.63a11.94 11.94 0 0 0 5.84 1.49h.01c6.6 0 11.97-5.37 11.97-11.97 0-3.2-1.25-6.2-3.52-8.41Z"/>
+                  </svg>
+                </span>
+                <span id="footerWaDisplay">WhatsApp: 0831-5066-8613</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://instagram.com/dolemdermayu"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2.5 transition hover:text-cream-surface"
+              >
+                <span class="flex h-8 w-8 items-center justify-center rounded-full bg-cream/10 text-mango-light">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="20" height="20" x="2" y="2" rx="5"/>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
+                  </svg>
+                </span>
+                <span id="footerIgDisplay">@dolemdermayu</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-12 flex flex-col items-center justify-between gap-3 border-t border-cream/15 pt-6 text-xs text-cream/60 sm:flex-row">
+        <p>&copy; <span id="currentYear">2026</span> Dodol Mangga Barokah. Seluruh hak cipta dilindungi.</p>
+        <p>Dibuat dengan hangat di Indramayu, Jawa Barat.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       7. MODAL DETAIL PRODUK (Interaktif & Aksesibel)
+       ====================================================================== -->
+  <div
+    id="productModal"
+    class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-ink/55 p-3 backdrop-blur-[3px] sm:p-6"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+    aria-hidden="true"
+  >
+    <div class="modal-panel relative flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-3xl border border-borderWarm bg-cream-surface shadow-2xl md:flex-row">
+      <!-- Tombol tutup -->
+      <button
+        id="closeModalBtn"
+        type="button"
+        class="absolute right-3 top-3 z-20 flex h-9 w-9 items-center justify-center rounded-full border border-borderWarm bg-cream-surface/95 text-ink shadow-sm transition hover:border-maroon hover:text-maroon"
+        aria-label="Tutup detail produk"
+      >
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6 6 18"/>
+        </svg>
+      </button>
+
+      <!-- Galeri foto produk -->
+      <div class="relative flex shrink-0 flex-col bg-cream-alt md:w-[46%]">
+        <div id="modalMediaWrap" class="relative aspect-[4/3] w-full flex-1 overflow-hidden md:aspect-auto md:min-h-[300px]">
+          <img id="modalImage" src="" alt="" class="h-full w-full object-cover transition-opacity duration-200" />
+
+          <span
+            id="modalBadge"
+            class="hidden absolute left-4 top-4 rounded-full px-3 py-1 text-[11px] font-semibold tracking-wide shadow-sm"
+          ></span>
+
+          <!-- Penghitung foto -->
+          <span
+            id="modalImageCounter"
+            class="hidden absolute bottom-3 right-3 rounded-full bg-ink/75 px-2.5 py-1 text-[11px] font-semibold text-cream-surface backdrop-blur-sm"
+          ></span>
+
+          <!-- Tombol geser foto sebelumnya / berikutnya -->
+          <button
+            id="modalPrevBtn"
+            type="button"
+            class="hidden absolute left-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-borderWarm/80 bg-cream-surface/90 text-ink shadow-sm backdrop-blur-sm transition hover:border-maroon hover:bg-cream-surface hover:text-maroon"
+            aria-label="Foto sebelumnya"
+          >
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m15 18-6-6 6-6"/>
+            </svg>
+          </button>
+          <button
+            id="modalNextBtn"
+            type="button"
+            class="hidden absolute right-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-borderWarm/80 bg-cream-surface/90 text-ink shadow-sm backdrop-blur-sm transition hover:border-maroon hover:bg-cream-surface hover:text-maroon"
+            aria-label="Foto berikutnya"
+          >
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m9 18 6-6-6-6"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Keterangan & thumbnail pilihan foto -->
+        <div id="modalGalleryBar" class="hidden border-t border-borderWarm bg-cream-surface/90 px-3 py-2.5">
+          <p id="modalImageCaption" class="hidden mb-2 text-center text-[11px] font-medium text-ink-muted"></p>
+          <div id="modalThumbnails" class="no-scrollbar flex justify-center gap-2 overflow-x-auto pb-0.5"></div>
+        </div>
+      </div>
+
+      <!-- Konten detail produk -->
+      <div class="modal-scroll flex flex-1 flex-col overflow-y-auto p-5 sm:p-7">
+        <div class="flex flex-wrap items-center gap-2 pr-8">
+          <span id="modalCategory" class="text-[11px] font-semibold tracking-[0.14em] text-mango uppercase"></span>
+          <span class="text-borderWarm" aria-hidden="true">•</span>
+          <span id="modalAvailability" class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-semibold"></span>
+        </div>
+
+        <h3 id="modalTitle" class="mt-2 font-serif text-2xl font-semibold leading-snug text-ink sm:text-[26px]"></h3>
+
+        <div class="mt-2 flex items-baseline gap-2.5">
+          <p id="modalPrice" class="text-xl font-bold text-maroon"></p>
+          <p id="modalWeight" class="text-xs text-ink-muted"></p>
+        </div>
+
+        <!-- Pilihan varian/ukuran (jika tersedia) -->
+        <div id="modalVariantsWrap" class="mt-5">
+          <p class="text-xs font-semibold tracking-wide text-ink uppercase">Pilih Varian / Kemasan</p>
+          <div id="modalVariants" class="mt-2 flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- Jumlah pesanan -->
+        <div class="mt-5 flex items-center justify-between rounded-2xl border border-borderWarm bg-cream/70 px-4 py-2.5">
+          <div>
+            <p class="text-xs font-semibold text-ink">Jumlah</p>
+            <p id="modalSubtotal" class="text-[11px] text-ink-muted">Subtotal: Rp 0</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <button
+              id="qtyMinusBtn"
+              type="button"
+              class="flex h-8 w-8 items-center justify-center rounded-full border border-borderWarm bg-cream-surface text-base font-semibold text-ink transition hover:border-maroon hover:text-maroon"
+              aria-label="Kurangi jumlah"
+            >−</button>
+            <span id="qtyValue" class="w-6 text-center text-sm font-bold text-ink">1</span>
+            <button
+              id="qtyPlusBtn"
+              type="button"
+              class="flex h-8 w-8 items-center justify-center rounded-full border border-borderWarm bg-cream-surface text-base font-semibold text-ink transition hover:border-maroon hover:text-maroon"
+              aria-label="Tambah jumlah"
+            >+</button>
+          </div>
+        </div>
+
+        <!-- Kenapa harus coba -->
+        <div class="mt-5">
+          <h4 class="text-xs font-semibold tracking-wide text-ink uppercase">Kenapa harus coba</h4>
+          <p id="modalWhyTry" class="mt-1.5 text-sm leading-relaxed text-ink-muted"></p>
+        </div>
+
+        <!-- Komposisi utama -->
+        <div class="mt-5">
+          <h4 class="text-xs font-semibold tracking-wide text-ink uppercase">Komposisi utama · 3 bahan alami</h4>
+          <ul id="modalIngredients" class="mt-2.5 space-y-2 text-sm text-ink-muted"></ul>
+        </div>
+
+        <!-- Daya tahan penyimpanan -->
+        <div class="mt-5 rounded-2xl bg-cream-alt/75 p-3.5">
+          <h4 class="text-xs font-semibold tracking-wide text-ink uppercase">Daya tahan &amp; penyimpanan</h4>
+          <p id="modalStorage" class="mt-1 text-xs leading-relaxed text-ink-muted"></p>
+        </div>
+
+        <!-- CTA WhatsApp -->
+        <div class="mt-6 pt-2">
+          <a
+            id="modalWaBtn"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex w-full items-center justify-center gap-2.5 rounded-full bg-maroon px-6 py-3.5 text-sm font-semibold text-cream-surface shadow-sm transition hover:bg-maroon-dark"
+          >
+            <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.46 0 .09 5.37.09 11.97c0 2.11.55 4.17 1.6 5.99L0 24l6.22-1.63a11.94 11.94 0 0 0 5.84 1.49h.01c6.6 0 11.97-5.37 11.97-11.97 0-3.2-1.25-6.2-3.52-8.41ZM12.07 21.84h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.69.97.99-3.6-.23-.37a9.87 9.87 0 0 1-1.52-5.28c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.87-9.94 9.87Zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.6.13-.13.3-.35.44-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/>
+            </svg>
+            <span>Pesan via WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       8. LIGHTBOX PRATINJAU SERTIFIKAT LEGALITAS
+       ====================================================================== -->
+  <div
+    id="certModal"
+    class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-ink/60 p-3 backdrop-blur-[3px] sm:p-6"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="certModalTitle"
+    aria-hidden="true"
+  >
+    <div class="modal-panel relative flex max-h-[92vh] w-full max-w-xl flex-col overflow-hidden rounded-3xl border border-borderWarm bg-cream-surface shadow-2xl">
+      <button
+        id="closeCertModalBtn"
+        type="button"
+        class="absolute right-3 top-3 z-20 flex h-9 w-9 items-center justify-center rounded-full border border-borderWarm bg-cream-surface/95 text-ink shadow-sm transition hover:border-maroon hover:text-maroon"
+        aria-label="Tutup pratinjau sertifikat"
+      >
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6 6 18"/>
+        </svg>
+      </button>
+
+      <div class="modal-scroll overflow-y-auto p-4 sm:p-6">
+        <div class="overflow-hidden rounded-2xl border border-borderWarm bg-cream-alt">
+          <img id="certModalImage" src="" alt="" class="max-h-[68vh] w-full object-contain" />
+        </div>
+        <div class="mt-4">
+          <h3 id="certModalTitle" class="font-serif text-xl font-semibold text-ink sm:text-2xl"></h3>
+          <p id="certModalDesc" class="mt-1.5 text-sm leading-relaxed text-ink-muted"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Script utama -->
+  <script src="src/js/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+{
+  "store": {
+    "name": "Dodol Mangga Barokah",
+    "whatsappNumber": "6283150668613",
+    "whatsappDisplay": "0831-5066-8613",
+    "instagramHandle": "@dodolmanggabarokah",
+    "address": "H7PR+7F2, Jl. Suryanegara, Legok, Kec. Lohbener, Kabupaten Indramayu, Jawa Barat 45252",
+    "hours": "Setiap hari, 08.00 – 20.00 WIB",
+    "shippingNote": "Pengiriman seluruh Indonesia (JNE, J&T, SiCepat, Paxel) & pesan antar dalam kota Indramayu.",
+    "partnerStoresNote": "Tersedia juga di beberapa toko oleh-oleh khas Indramayu. Hubungi WhatsApp kami untuk informasi titik penjualan terdekat."
+  },
+  "categories": [
+    "Semua",
+    "Dodol Mangga"
+  ],
+  "products": [
+    {
+      "id": "dodol-original-250g",
+      "name": "Dodol Mangga Original",
+      "category": "Dodol Mangga",
+      "weight": "250 g",
+      "price": 28000,
+      "badge": "Best Seller",
+      "badgeStyle": "maroon",
+      "availability": "Ready Stock",
+      "image": "src/assets/images/dodol-original.jpg",
+      "alt": "Potongan dodol mangga original Barokah berwarna kuning keemasan di piring keramik hangat",
+      "images": [
+        {
+          "src": "src/assets/images/dodol-original.jpg",
+          "alt": "Potongan dodol mangga original Barokah berwarna kuning keemasan di piring keramik hangat",
+          "caption": "Tekstur legit & lembut Dodol Mangga Original"
+        },
+        {
+          "src": "src/assets/images/hero-dodol.jpg",
+          "alt": "Tampilan atas potongan dodol mangga original bersama irisan mangga Indramayu matang segar",
+          "caption": "Disajikan bersama mangga Indramayu segar"
+        },
+        {
+          "src": "src/assets/images/story-mangga.jpg",
+          "alt": "Bahan mangga Indramayu matang dan proses memasak perlahan di kuali tradisional",
+          "caption": "Bahan mangga pilihan & proses masak perlahan"
+        },
+        {
+          "src": "src/assets/images/paket-oleh-oleh.jpg",
+          "alt": "Contoh kemasan rapi oleh-oleh khas Indramayu Dodol Mangga Barokah",
+          "caption": "Kemasan rapi & higienis, siap jadi oleh-oleh"
+        }
+      ],
+      "shortDesc": "Tekstur legit dan lumer dengan aroma harum mangga Indramayu asli.",
+      "whyTry": "Resep sederhana yang dijaga turun-temurun: hanya dari buah mangga matang pohon, kelapa parut segar, dan gula pasir murni. Dimasak perlahan hingga menyatu legit, harum alami, dan manisnya pas di lidah tanpa pemanis buatan.",
+      "ingredients": [
+        {
+          "name": "Buah Mangga",
+          "detail": "Dipilih saat matang pohon agar manis segar dan aroma harum mangganya terasa pekat."
+        },
+        {
+          "name": "Kelapa Parut",
+          "detail": "Segar dan gurih alami, memberi tekstur legit berserat lembut di setiap gigitan."
+        },
+        {
+          "name": "Gula Pasir",
+          "detail": "Gula pasir murni yang mengikat sari mangga dan kelapa dengan manis yang pas."
+        }
+      ],
+      "storage": "Tahan hingga 3 bulan di suhu ruang sejuk dan kering (tertutup rapat). Setelah dibuka, simpan di wadah kedap udara dan habiskan dalam 7–10 hari agar tetap lembut.",
+      "variants": [
+        { "label": "Potong Kotak (250g)", "price": 28000 },
+        { "label": "Irisan Bungkus Satuan (250g)", "price": 30000 }
+      ]
+    }
+  ]
+}
