@@ -23,26 +23,26 @@
       "badge": "Best Seller",
       "badgeStyle": "maroon",
       "availability": "Ready Stock",
-      "image": "src/assets/images/dodol-original.jpg",
+      "image": "src/assets/images/dodol-1.jpeg",
       "alt": "Potongan dodol mangga original Barokah berwarna kuning keemasan di piring keramik hangat",
       "images": [
         {
-          "src": "src/assets/images/dodol-original.jpg",
+          "src": "src/assets/images/dodol-1.jpeg",
           "alt": "Potongan dodol mangga original Barokah berwarna kuning keemasan di piring keramik hangat",
           "caption": "Tekstur legit & lembut Dodol Mangga Original"
         },
         {
-          "src": "src/assets/images/hero-dodol.jpg",
+          "src": "src/assets/images/dodol-2.jpeg",
           "alt": "Tampilan atas potongan dodol mangga original bersama irisan mangga Indramayu matang segar",
           "caption": "Disajikan bersama mangga Indramayu segar"
         },
         {
-          "src": "src/assets/images/story-mangga.jpg",
+          "src": "src/assets/images/dodol-3.jpeg",
           "alt": "Bahan mangga Indramayu matang dan proses memasak perlahan di kuali tradisional",
           "caption": "Bahan mangga pilihan & proses masak perlahan"
         },
         {
-          "src": "src/assets/images/paket-oleh-oleh.jpg",
+          "src": "src/assets/images/dodol-4.jpeg",
           "alt": "Contoh kemasan rapi oleh-oleh khas Indramayu Dodol Mangga Barokah",
           "caption": "Kemasan rapi & higienis, siap jadi oleh-oleh"
         }
