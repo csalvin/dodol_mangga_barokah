@@ -15,11 +15,11 @@
   ],
   "products": [
     {
-      "id": "dodol-original-250g",
+      "id": "dodol-original-200g",
       "name": "Dodol Mangga Original",
       "category": "Dodol Mangga",
-      "weight": "250 g",
-      "price": 28000,
+      "weight": "200 g",
+      "price": 15000,
       "badge": "Best Seller",
       "badgeStyle": "maroon",
       "availability": "Ready Stock",
