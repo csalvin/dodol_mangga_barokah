@@ -29,7 +29,7 @@
         name: 'Dodol Mangga Original',
         category: 'Dodol Mangga',
         weight: '200 g',
-        price: 15000,
+        price: 18000,
         badge: 'Best Seller',
         badgeStyle: 'maroon',
         availability: 'Ready Stock',
@@ -75,7 +75,7 @@
         ],
         storage: 'Tahan hingga 3 bulan di suhu ruang sejuk dan kering (tertutup rapat). Setelah dibuka, simpan di wadah kedap udara dan habiskan dalam 7–10 hari agar tetap lembut.',
         variants: [
-          { label: 'Potong Kotak (200g)', price: 15000 },
+          { label: 'Potong Kotak (200g)', price: 18000 },
         ]
       }
     ]
