@@ -192,7 +192,63 @@ body {
   border-radius: 9999px;
 }
 
-/* Mobile horizontal scrollbar hiding for filter tabs */
+/* Horizontal certificate carousel */
+.cert-carousel-track {
+  display: flex;
+  gap: 1.25rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  cursor: grab;
+  padding: 0.5rem 0.25rem;
+}
+
+.cert-carousel-track.is-dragging {
+  scroll-snap-type: none;
+  scroll-behavior: auto;
+  cursor: grabbing;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.cert-carousel-track .cert-card {
+  flex: 0 0 82%;
+  max-width: 290px;
+  scroll-snap-align: start;
+}
+
+@media (min-width: 640px) {
+  .cert-carousel-track .cert-card {
+    flex: 0 0 calc((100% - 1.25rem) / 2);
+    max-width: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .cert-carousel-track .cert-card {
+    flex: 0 0 calc((100% - 2.5rem) / 3);
+  }
+}
+
+@media (min-width: 1280px) {
+  .cert-carousel-track .cert-card {
+    flex: 0 0 calc((100% - 3.75rem) / 4);
+  }
+}
+
+.cert-carousel-track img {
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+.cert-nav-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Mobile horizontal scrollbar hiding */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -203,7 +259,8 @@ body {
 
 /* Respect reduced motion preference */
 @media (prefers-reduced-motion: reduce) {
-  html {
+  html,
+  .cert-carousel-track {
     scroll-behavior: auto;
   }
   .animate-hero,

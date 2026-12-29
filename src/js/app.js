@@ -148,12 +148,17 @@
     modalIngredients: document.getElementById('modalIngredients'),
     modalStorage: document.getElementById('modalStorage'),
     modalWaBtn: document.getElementById('modalWaBtn'),
-    // Lightbox sertifikat legalitas
+    // Lightbox & carousel sertifikat legalitas
     certModal: document.getElementById('certModal'),
     closeCertModalBtn: document.getElementById('closeCertModalBtn'),
     certModalImage: document.getElementById('certModalImage'),
     certModalTitle: document.getElementById('certModalTitle'),
-    certModalDesc: document.getElementById('certModalDesc')
+    certModalDesc: document.getElementById('certModalDesc'),
+    certTrack: document.getElementById('certTrack'),
+    certPrevBtn: document.getElementById('certPrevBtn'),
+    certNextBtn: document.getElementById('certNextBtn'),
+    certDots: document.getElementById('certDots'),
+    certCounter: document.getElementById('certCounter')
   };
 
   // Formatter Rupiah
@@ -867,6 +872,207 @@
     }
   }
 
+  // Carousel horizontal sertifikat legalitas (scroll-snap, tombol, dots, drag mouse)
+  function initCertCarousel() {
+    const track = els.certTrack;
+    if (!track) return;
+
+    const cards = Array.prototype.slice.call(track.querySelectorAll('.cert-card'));
+    if (cards.length === 0) return;
+
+    let rafId = 0;
+    let isPointerDown = false;
+    let isDragging = false;
+    let suppressClick = false;
+    let activePointerId = null;
+    let startX = 0;
+    let startScrollLeft = 0;
+    const dragThreshold = 6;
+
+    function getGapPx() {
+      const style = window.getComputedStyle(track);
+      const raw = parseFloat(style.columnGap || style.gap || '20');
+      return Number.isFinite(raw) ? raw : 20;
+    }
+
+    function getStepMetrics() {
+      const cardRect = cards[0].getBoundingClientRect();
+      const gap = getGapPx();
+      const itemWidth = Math.max(1, cardRect.width + gap);
+      const visibleCount = Math.max(1, Math.round((track.clientWidth + gap) / itemWidth));
+      const pageCount = Math.max(1, Math.ceil(cards.length / visibleCount));
+      const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+      const pageStep = visibleCount * itemWidth;
+      return { itemWidth: itemWidth, visibleCount: visibleCount, pageCount: pageCount, maxScroll: maxScroll, pageStep: pageStep };
+    }
+
+    function getCurrentPage(metrics) {
+      if (metrics.maxScroll <= 2) return 0;
+      if (track.scrollLeft >= metrics.maxScroll - 4) return metrics.pageCount - 1;
+      return Math.min(metrics.pageCount - 1, Math.max(0, Math.round(track.scrollLeft / metrics.pageStep)));
+    }
+
+    function renderDots(metrics, activePage) {
+      if (!els.certDots) return;
+      if (els.certDots.children.length !== metrics.pageCount) {
+        els.certDots.textContent = '';
+        for (let i = 0; i < metrics.pageCount; i++) {
+          const dot = document.createElement('button');
+          dot.type = 'button';
+          dot.setAttribute('aria-label', 'Geser ke halaman sertifikat ' + (i + 1) + ' dari ' + metrics.pageCount);
+          dot.addEventListener('click', function () {
+            const latest = getStepMetrics();
+            const target = i === latest.pageCount - 1
+              ? latest.maxScroll
+              : Math.min(latest.maxScroll, Math.round(i * latest.pageStep));
+            track.scrollTo({ left: target, behavior: 'smooth' });
+          });
+          els.certDots.appendChild(dot);
+        }
+      }
+
+      Array.prototype.forEach.call(els.certDots.children, function (dot, idx) {
+        const isActive = idx === activePage;
+        dot.className = isActive
+          ? 'h-2.5 w-6 rounded-full bg-maroon transition-all duration-200'
+          : 'h-2.5 w-2.5 rounded-full bg-borderWarm transition-all duration-200 hover:bg-maroon/50';
+        dot.setAttribute('aria-current', isActive ? 'true' : 'false');
+      });
+    }
+
+    function updateControls() {
+      const metrics = getStepMetrics();
+      const atStart = track.scrollLeft <= 2;
+      const atEnd = track.scrollLeft >= metrics.maxScroll - 2;
+
+      if (els.certPrevBtn) els.certPrevBtn.disabled = atStart;
+      if (els.certNextBtn) els.certNextBtn.disabled = atEnd;
+
+      const activePage = getCurrentPage(metrics);
+      renderDots(metrics, activePage);
+
+      if (els.certCounter) {
+        const firstIdx = Math.min(cards.length, Math.max(1, Math.round(track.scrollLeft / metrics.itemWidth) + 1));
+        const lastIdx = Math.min(cards.length, firstIdx + metrics.visibleCount - 1);
+        els.certCounter.textContent = firstIdx === lastIdx
+          ? firstIdx + ' / ' + cards.length
+          : firstIdx + '–' + lastIdx + ' dari ' + cards.length;
+      }
+    }
+
+    function scheduleUpdate() {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(function () {
+        rafId = 0;
+        updateControls();
+      });
+    }
+
+    function slideByPage(direction) {
+      const metrics = getStepMetrics();
+      const target = Math.max(0, Math.min(metrics.maxScroll, track.scrollLeft + direction * metrics.pageStep));
+      track.scrollTo({ left: target, behavior: 'smooth' });
+    }
+
+    if (els.certPrevBtn) {
+      els.certPrevBtn.addEventListener('click', function () {
+        slideByPage(-1);
+      });
+    }
+    if (els.certNextBtn) {
+      els.certNextBtn.addEventListener('click', function () {
+        slideByPage(1);
+      });
+    }
+
+    track.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate, { passive: true });
+
+    track.addEventListener('keydown', function (event) {
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        slideByPage(-1);
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        slideByPage(1);
+      }
+    });
+
+    // Drag-to-scroll mouse dengan pointer events
+    function endDrag() {
+      if (!isPointerDown) return;
+      if (activePointerId !== null && typeof track.releasePointerCapture === 'function') {
+        try {
+          if (track.hasPointerCapture(activePointerId)) {
+            track.releasePointerCapture(activePointerId);
+          }
+        } catch (err) {
+          // Abaikan bila pointer sudah dilepas browser
+        }
+      }
+      isPointerDown = false;
+      activePointerId = null;
+
+      if (isDragging) {
+        isDragging = false;
+        suppressClick = true;
+        track.classList.remove('is-dragging');
+        window.setTimeout(function () {
+          suppressClick = false;
+        }, 120);
+      }
+    }
+
+    track.addEventListener('pointerdown', function (event) {
+      if (event.pointerType !== 'mouse' || event.button !== 0) return;
+      isPointerDown = true;
+      isDragging = false;
+      suppressClick = false;
+      activePointerId = event.pointerId;
+      startX = event.clientX;
+      startScrollLeft = track.scrollLeft;
+    });
+
+    track.addEventListener('pointermove', function (event) {
+      if (!isPointerDown || event.pointerType !== 'mouse') return;
+      const dx = event.clientX - startX;
+      if (!isDragging && Math.abs(dx) > dragThreshold) {
+        isDragging = true;
+        track.classList.add('is-dragging');
+        if (typeof track.setPointerCapture === 'function') {
+          try {
+            track.setPointerCapture(event.pointerId);
+          } catch (err) {
+            // Lanjutkan drag tanpa pointer capture jika tidak didukung
+          }
+        }
+      }
+      if (isDragging) {
+        event.preventDefault();
+        track.scrollLeft = startScrollLeft - dx;
+      }
+    });
+
+    track.addEventListener('dragstart', function (event) {
+      event.preventDefault();
+    });
+
+    track.addEventListener('pointerup', endDrag);
+    track.addEventListener('pointercancel', endDrag);
+    track.addEventListener('pointerleave', endDrag);
+
+    // Cegah klik palsu pada tombol "Perbesar" setelah drag mouse
+    track.addEventListener('click', function (event) {
+      if (suppressClick) {
+        event.preventDefault();
+        event.stopPropagation();
+        suppressClick = false;
+      }
+    }, true);
+
+    updateControls();
+  }
+
   // Drawer menu mobile
   function setMobileMenuOpen(open) {
     els.mobileMenu.classList.toggle('hidden', !open);
@@ -1036,6 +1242,7 @@
 
   // Boot
   bindEvents();
+  initCertCarousel();
   initScrollReveal();
   loadCatalog();
 })();
