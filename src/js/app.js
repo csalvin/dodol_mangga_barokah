@@ -467,7 +467,7 @@
     footer.className = 'mt-auto flex items-center justify-between gap-2 pt-4';
 
     const price = document.createElement('span');
-    price.className = 'text-base font-bold text-ink';
+    price.className = 'price-pill text-base font-bold';
     price.textContent = formatRupiah(product.price);
 
     const detailBtn = document.createElement('button');
@@ -494,8 +494,8 @@
       const detail = isObj ? String(item.detail || '') : '';
 
       const badges = [
-        'bg-mango/20 text-maroon',
-        'bg-emerald-50 text-emerald-700 border border-emerald-200/70',
+        'bg-[#E59A1B]/20 text-[#6E4306]',
+        'bg-[#2E6F40]/12 text-[#2E6F40] border border-[#2E6F40]/25',
         'bg-maroon/10 text-maroon'
       ];
 
@@ -768,8 +768,8 @@
 
     const isReady = product.availability === 'Ready Stock';
     els.modalAvailability.className = isReady
-      ? 'inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-800 border border-emerald-200'
-      : 'inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-2.5 py-0.5 text-[11px] font-semibold text-amber-800 border border-amber-200';
+      ? 'inline-flex items-center gap-1.5 rounded-full bg-[#2E6F40]/12 px-2.5 py-0.5 text-[11px] font-semibold text-[#2E6F40] border border-[#2E6F40]/25'
+      : 'inline-flex items-center gap-1.5 rounded-full bg-[#E59A1B]/18 px-2.5 py-0.5 text-[11px] font-semibold text-[#6E4306] border border-[#E59A1B]/35';
     els.modalAvailability.textContent = product.availability;
 
     els.modalTitle.textContent = product.name;
@@ -779,8 +779,8 @@
     // Render komposisi secara aman (mendukung string & objek { name, detail })
     els.modalIngredients.textContent = '';
     const modalIngBadges = [
-      'bg-mango/20 text-maroon',
-      'bg-emerald-50 text-emerald-700 border border-emerald-200/70',
+      'bg-[#E59A1B]/20 text-[#6E4306]',
+      'bg-[#2E6F40]/12 text-[#2E6F40] border border-[#2E6F40]/25',
       'bg-maroon/10 text-maroon'
     ];
     (product.ingredients || []).forEach(function (item, idx) {
@@ -934,8 +934,8 @@
       Array.prototype.forEach.call(els.certDots.children, function (dot, idx) {
         const isActive = idx === activePage;
         dot.className = isActive
-          ? 'h-2.5 w-6 rounded-full bg-maroon transition-all duration-200'
-          : 'h-2.5 w-2.5 rounded-full bg-borderWarm transition-all duration-200 hover:bg-maroon/50';
+          ? 'h-2.5 w-6 rounded-full bg-maroon ring-2 ring-[#E59A1B]/45 transition-all duration-200'
+          : 'h-2.5 w-2.5 rounded-full bg-borderWarm transition-all duration-200 hover:bg-[#E59A1B]';
         dot.setAttribute('aria-current', isActive ? 'true' : 'false');
       });
     }
