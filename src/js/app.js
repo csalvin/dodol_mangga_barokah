@@ -115,9 +115,11 @@
     storeShipping: document.getElementById('storeShipping'),
     storeAddress: document.getElementById('storeAddress'),
     storePartners: document.getElementById('storePartners'),
-    footerWaDisplay: document.getElementById('footerWaDisplay'),
+    footerWaDisplay1: document.getElementById('footerWaDisplay1'),
+    footerWaDisplay2: document.getElementById('footerWaDisplay2'),
     footerIgDisplay: document.getElementById('footerIgDisplay'),
-    footerWaLink: document.getElementById('footerWaLink'),
+    footerWaLink1: document.getElementById('footerWaLink1'),
+    footerWaLink2: document.getElementById('footerWaLink2'),
     navWaBtn: document.getElementById('navWaBtn'),
     bulkWaBtn: document.getElementById('bulkWaBtn'),
     currentYear: document.getElementById('currentYear'),
@@ -198,7 +200,8 @@
     if (els.storePartners && state.store.partnerStoresNote) {
       els.storePartners.textContent = state.store.partnerStoresNote;
     }
-    if (els.footerWaDisplay) els.footerWaDisplay.textContent = 'WhatsApp: ' + state.store.whatsappDisplay;
+    if (els.footerWaDisplay1) els.footerWaDisplay1.textContent = 'WhatsApp: 0819-1118-3484';
+    if (els.footerWaDisplay2) els.footerWaDisplay2.textContent = 'WhatsApp: 0831-5066-8613';
     if (els.footerIgDisplay) els.footerIgDisplay.textContent = state.store.instagramHandle;
 
     if (els.navWaBtn) {
@@ -211,10 +214,14 @@
         'Halo ' + state.store.name + ', saya tertarik pesan hampers atau oleh-oleh dalam jumlah besar.'
       );
     }
-    if (els.footerWaLink) {
-      els.footerWaLink.href = buildWhatsAppUrl(
-        'Halo ' + state.store.name + ', saya ingin memesan oleh-oleh khas Indramayu.'
-      );
+    const footerMsg = encodeURIComponent(
+      'Halo ' + state.store.name + ', saya ingin memesan oleh-oleh khas Indramayu.'
+    );
+    if (els.footerWaLink1) {
+      els.footerWaLink1.href = 'https://wa.me/6281911183484?text=' + footerMsg;
+    }
+    if (els.footerWaLink2) {
+      els.footerWaLink2.href = 'https://wa.me/6283150668613?text=' + footerMsg;
     }
     if (els.currentYear) {
       els.currentYear.textContent = String(new Date().getFullYear());
