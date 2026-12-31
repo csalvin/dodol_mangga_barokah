@@ -75,7 +75,7 @@
         ],
         storage: 'Tahan hingga 3 bulan di suhu ruang sejuk dan kering (tertutup rapat). Setelah dibuka, simpan di wadah kedap udara dan habiskan dalam 7–10 hari agar tetap lembut.',
         variants: [
-          { label: 'Potong Kotak (200g)', price: 18000 },
+          { label: 'Potong Kotak (200g)', price: 18000 }
         ]
       }
     ]
@@ -341,6 +341,67 @@
     return svg;
   }
 
+  const ING_BADGE_CLASSES = [
+    'bg-mango-gold/20 text-[#6E4306]',
+    'bg-leaf/10 text-leaf border border-leaf/25',
+    'bg-maroon/10 text-maroon'
+  ];
+
+  // Shared builder for product ingredient items (used in card and modal)
+  function createIngredientItem(item, index, compact) {
+    const li = document.createElement('li');
+    const isObj = item && typeof item === 'object';
+    const name = isObj ? String(item.name || '') : String(item || '');
+    const detail = isObj ? String(item.detail || '') : '';
+
+    li.className = compact
+      ? 'flex items-start gap-2.5 rounded-lg bg-cream-surface/90 px-2.5 py-2 border border-borderWarm/60'
+      : 'flex items-start gap-3 rounded-xl bg-cream-alt/55 px-3.5 py-2.5 border border-borderWarm/80';
+
+    const dot = document.createElement('span');
+    dot.className = 'mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px] font-bold ' + ING_BADGE_CLASSES[index % ING_BADGE_CLASSES.length];
+    dot.textContent = String(index + 1);
+    li.appendChild(dot);
+
+    const textWrap = document.createElement('div');
+    textWrap.className = 'min-w-0';
+
+    const titleEl = document.createElement('p');
+    titleEl.className = compact ? 'text-xs font-bold text-ink leading-tight' : 'text-xs font-bold text-ink sm:text-[13px]';
+    titleEl.textContent = name;
+    textWrap.appendChild(titleEl);
+
+    if (detail) {
+      const descEl = document.createElement('p');
+      descEl.className = compact ? 'mt-0.5 text-[11px] leading-snug text-ink-muted' : 'mt-0.5 text-xs leading-relaxed text-ink-muted';
+      descEl.textContent = detail;
+      textWrap.appendChild(descEl);
+    }
+
+    li.appendChild(textWrap);
+    return li;
+  }
+
+  function createGalleryNavBtn(direction, label, onClick) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'absolute top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-borderWarm/80 bg-cream-surface/90 text-ink shadow-sm backdrop-blur-sm transition hover:border-maroon hover:bg-cream-surface hover:text-maroon ' +
+      (direction === 'prev' ? 'left-3' : 'right-3');
+    btn.setAttribute('aria-label', label);
+    btn.appendChild(createArrowSvg(direction));
+    btn.addEventListener('click', function (event) {
+      event.stopPropagation();
+      onClick();
+    });
+    return btn;
+  }
+
+  function getCardDotClass(isActive) {
+    return isActive
+      ? 'h-2 w-5 rounded-full bg-cream-surface transition-[width,background-color]'
+      : 'h-2 w-2 rounded-full bg-cream-surface/55 transition-[width,background-color] hover:bg-cream-surface/85';
+  }
+
   // Render kartu produk secara aman (tanpa innerHTML)
   function createProductCard(product, index) {
     const gallery = getProductImages(product);
@@ -393,9 +454,7 @@
       const dotButtons = gallery.map(function (_, idx) {
         const dot = document.createElement('button');
         dot.type = 'button';
-        dot.className = idx === 0
-          ? 'h-2 w-5 rounded-full bg-cream-surface transition-all'
-          : 'h-2 w-2 rounded-full bg-cream-surface/55 transition-all hover:bg-cream-surface/85';
+        dot.className = getCardDotClass(idx === 0);
         dot.setAttribute('aria-label', 'Lihat foto ' + (idx + 1) + ' dari ' + gallery.length);
         dot.addEventListener('click', function (event) {
           event.stopPropagation();
@@ -412,34 +471,16 @@
         img.alt = gallery[currentImgIdx].alt;
         counter.textContent = (currentImgIdx + 1) + ' / ' + gallery.length;
         dotButtons.forEach(function (dot, idx) {
-          dot.className = idx === currentImgIdx
-            ? 'h-2 w-5 rounded-full bg-cream-surface transition-all'
-            : 'h-2 w-2 rounded-full bg-cream-surface/55 transition-all hover:bg-cream-surface/85';
+          dot.className = getCardDotClass(idx === currentImgIdx);
         });
       }
 
-      const prevBtn = document.createElement('button');
-      prevBtn.type = 'button';
-      prevBtn.className = 'absolute left-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-borderWarm/80 bg-cream-surface/90 text-ink shadow-sm backdrop-blur-sm transition hover:border-maroon hover:bg-cream-surface hover:text-maroon';
-      prevBtn.setAttribute('aria-label', 'Foto sebelumnya');
-      prevBtn.appendChild(createArrowSvg('prev'));
-      prevBtn.addEventListener('click', function (event) {
-        event.stopPropagation();
+      mediaWrap.appendChild(createGalleryNavBtn('prev', 'Foto sebelumnya', function () {
         setCardImage(currentImgIdx - 1);
-      });
-
-      const nextBtn = document.createElement('button');
-      nextBtn.type = 'button';
-      nextBtn.className = 'absolute right-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-borderWarm/80 bg-cream-surface/90 text-ink shadow-sm backdrop-blur-sm transition hover:border-maroon hover:bg-cream-surface hover:text-maroon';
-      nextBtn.setAttribute('aria-label', 'Foto berikutnya');
-      nextBtn.appendChild(createArrowSvg('next'));
-      nextBtn.addEventListener('click', function (event) {
-        event.stopPropagation();
+      }));
+      mediaWrap.appendChild(createGalleryNavBtn('next', 'Foto berikutnya', function () {
         setCardImage(currentImgIdx + 1);
-      });
-
-      mediaWrap.appendChild(prevBtn);
-      mediaWrap.appendChild(nextBtn);
+      }));
 
       attachSwipe(
         mediaWrap,
@@ -493,48 +534,6 @@
     body.appendChild(title);
     body.appendChild(desc);
 
-    // Helper aman membuat elemen poin komposisi (mendukung string & objek { name, detail })
-    function createIngredientItem(item, index, compact) {
-      const li = document.createElement('li');
-      const isObj = item && typeof item === 'object';
-      const name = isObj ? String(item.name || '') : String(item || '');
-      const detail = isObj ? String(item.detail || '') : '';
-
-      const badges = [
-        'bg-[#E59A1B]/20 text-[#6E4306]',
-        'bg-[#2E6F40]/12 text-[#2E6F40] border border-[#2E6F40]/25',
-        'bg-maroon/10 text-maroon'
-      ];
-
-      li.className = compact
-        ? 'flex items-start gap-2.5 rounded-lg bg-cream-surface/90 px-2.5 py-2 border border-borderWarm/60'
-        : 'flex items-start gap-3 rounded-xl bg-cream-alt/55 px-3.5 py-2.5 border border-borderWarm/80';
-
-      const dot = document.createElement('span');
-      dot.className = 'mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px] font-bold ' + badges[index % badges.length];
-      dot.textContent = String(index + 1);
-      li.appendChild(dot);
-
-      const textWrap = document.createElement('div');
-      textWrap.className = 'min-w-0';
-
-      const titleEl = document.createElement('p');
-      titleEl.className = compact ? 'text-xs font-bold text-ink leading-tight' : 'text-xs font-bold text-ink sm:text-[13px]';
-      titleEl.textContent = name;
-      textWrap.appendChild(titleEl);
-
-      if (detail) {
-        const descEl = document.createElement('p');
-        descEl.className = compact ? 'mt-0.5 text-[11px] leading-snug text-ink-muted' : 'mt-0.5 text-xs leading-relaxed text-ink-muted';
-        descEl.textContent = detail;
-        textWrap.appendChild(descEl);
-      }
-
-      li.appendChild(textWrap);
-      return li;
-    }
-
-    // Tampilkan daftar komposisi utama langsung di kartu katalog
     if (Array.isArray(product.ingredients) && product.ingredients.length > 0) {
       const compWrap = document.createElement('div');
       compWrap.className = 'mt-3.5 rounded-xl border border-borderWarm/80 bg-cream-alt/45 p-3';
@@ -775,51 +774,17 @@
 
     const isReady = product.availability === 'Ready Stock';
     els.modalAvailability.className = isReady
-      ? 'inline-flex items-center gap-1.5 rounded-full bg-[#2E6F40]/12 px-2.5 py-0.5 text-[11px] font-semibold text-[#2E6F40] border border-[#2E6F40]/25'
-      : 'inline-flex items-center gap-1.5 rounded-full bg-[#E59A1B]/18 px-2.5 py-0.5 text-[11px] font-semibold text-[#6E4306] border border-[#E59A1B]/35';
+      ? 'inline-flex items-center gap-1.5 rounded-full bg-leaf/10 px-2.5 py-0.5 text-[11px] font-semibold text-leaf border border-leaf/25'
+      : 'inline-flex items-center gap-1.5 rounded-full bg-mango-gold/15 px-2.5 py-0.5 text-[11px] font-semibold text-[#6E4306] border border-mango-gold/35';
     els.modalAvailability.textContent = product.availability;
 
     els.modalTitle.textContent = product.name;
     els.modalWhyTry.textContent = product.whyTry;
     els.modalStorage.textContent = product.storage;
 
-    // Render komposisi secara aman (mendukung string & objek { name, detail })
     els.modalIngredients.textContent = '';
-    const modalIngBadges = [
-      'bg-[#E59A1B]/20 text-[#6E4306]',
-      'bg-[#2E6F40]/12 text-[#2E6F40] border border-[#2E6F40]/25',
-      'bg-maroon/10 text-maroon'
-    ];
     (product.ingredients || []).forEach(function (item, idx) {
-      const li = document.createElement('li');
-      const isObj = item && typeof item === 'object';
-      const name = isObj ? String(item.name || '') : String(item || '');
-      const detail = isObj ? String(item.detail || '') : '';
-
-      li.className = 'flex items-start gap-3 rounded-xl border border-borderWarm/80 bg-cream-alt/55 px-3.5 py-2.5';
-
-      const dot = document.createElement('span');
-      dot.className = 'mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px] font-bold ' + modalIngBadges[idx % modalIngBadges.length];
-      dot.textContent = String(idx + 1);
-      li.appendChild(dot);
-
-      const textWrap = document.createElement('div');
-      textWrap.className = 'min-w-0';
-
-      const titleEl = document.createElement('p');
-      titleEl.className = 'text-xs font-bold text-ink sm:text-[13px]';
-      titleEl.textContent = name;
-      textWrap.appendChild(titleEl);
-
-      if (detail) {
-        const descEl = document.createElement('p');
-        descEl.className = 'mt-0.5 text-xs leading-relaxed text-ink-muted';
-        descEl.textContent = detail;
-        textWrap.appendChild(descEl);
-      }
-
-      li.appendChild(textWrap);
-      els.modalIngredients.appendChild(li);
+      els.modalIngredients.appendChild(createIngredientItem(item, idx, false));
     });
 
     renderModalVariants(product);
@@ -941,8 +906,8 @@
       Array.prototype.forEach.call(els.certDots.children, function (dot, idx) {
         const isActive = idx === activePage;
         dot.className = isActive
-          ? 'h-2.5 w-6 rounded-full bg-maroon ring-2 ring-[#E59A1B]/45 transition-all duration-200'
-          : 'h-2.5 w-2.5 rounded-full bg-borderWarm transition-all duration-200 hover:bg-[#E59A1B]';
+          ? 'h-2.5 w-6 rounded-full bg-maroon ring-2 ring-mango-gold/45 transition-[width,background-color] duration-200'
+          : 'h-2.5 w-2.5 rounded-full bg-borderWarm transition-[width,background-color] duration-200 hover:bg-mango-gold';
         dot.setAttribute('aria-current', isActive ? 'true' : 'false');
       });
     }

@@ -59,17 +59,14 @@
   <!-- Stylesheet kustom -->
   <link rel="stylesheet" href="src/css/style.css" />
 </head>
-<body class="bg-cream text-ink bg-warm-grain antialiased selection:bg-mango/25 selection:text-ink">
+<body class="bg-cream text-ink antialiased selection:bg-mango/25 selection:text-ink">
 
-  <!-- Skip link aksesibilitas -->
   <a href="#katalog" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-full focus:bg-maroon focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-cream">
     Lewati ke katalog produk
   </a>
 
-  <!-- ======================================================================
-       1. NAVBAR (Sticky & Minimalis)
-       ====================================================================== -->
-  <header id="navbar" class="sticky top-0 z-40 border-b border-transparent transition-all duration-300">
+  <!-- Navbar -->
+  <header id="navbar" class="sticky top-0 z-40 border-b border-transparent transition-[background-color,border-color,box-shadow] duration-200">
     <div class="mx-auto flex h-20 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
       <!-- Logo teks -->
       <a href="#beranda" class="font-serif text-2xl font-bold tracking-tight text-ink sm:text-[26px]" aria-label="Beranda Dodol Mangga Barokah">
@@ -132,9 +129,7 @@
   </header>
 
   <main>
-    <!-- ======================================================================
-         2. HERO SECTION (Above the Fold)
-         ====================================================================== -->
+    <!-- Hero -->
     <section id="beranda" class="relative overflow-hidden pb-16 pt-8 sm:pb-24 sm:pt-12 lg:pb-28 lg:pt-14">
       <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8">
         <!-- Kolom kiri: Copy & CTA -->
@@ -192,10 +187,6 @@
 
         <!-- Kolom kanan: Visual produk/mangga -->
         <div class="relative lg:col-span-6">
-          <!-- Lingkaran dekoratif hangat di belakang foto -->
-          <div class="pointer-events-none absolute -right-8 -top-8 h-56 w-56 rounded-full bg-mango/15 blur-2xl" aria-hidden="true"></div>
-          <div class="pointer-events-none absolute -bottom-10 -left-8 h-56 w-56 rounded-full bg-maroon/10 blur-2xl" aria-hidden="true"></div>
-
           <div class="animate-hero animate-hero-delay-2 relative mx-auto max-w-md lg:ml-auto lg:max-w-[460px]">
             <div class="overflow-hidden rounded-[2rem] border border-borderWarm bg-cream-surface p-2.5 shadow-[0_24px_60px_-20px_rgba(43,30,25,0.22)] sm:p-3">
               <div class="overflow-hidden rounded-[1.5rem] aspect-[4/5] bg-cream-alt">
@@ -210,8 +201,8 @@
               </div>
             </div>
 
-            <!-- Kartu kecil floating info produk favorit -->
-            <div class="float-gentle absolute -bottom-4 left-3 right-3 rounded-2xl border border-borderWarm bg-cream-surface/95 p-3.5 shadow-lg backdrop-blur-sm sm:bottom-6 sm:-left-8 sm:right-auto sm:max-w-[240px]">
+            <!-- Info produk favorit -->
+            <div class="absolute -bottom-4 left-3 right-3 rounded-2xl border border-borderWarm bg-cream-surface/95 p-3.5 shadow-lg backdrop-blur-sm sm:bottom-6 sm:-left-8 sm:right-auto sm:max-w-[240px]">
               <div class="flex items-center gap-3">
                 <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-mango/15 text-maroon">
                   <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -236,9 +227,7 @@
       </div>
     </section>
 
-    <!-- ======================================================================
-         3. HIGHLIGHT & FILTER KATALOG MULTI-PRODUK (#katalog)
-         ====================================================================== -->
+    <!-- Katalog Produk -->
     <section id="katalog" class="border-t border-borderWarm/70 bg-cream-alt/45 py-16 sm:py-24">
       <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <!-- Header seksi katalog -->
@@ -342,9 +331,7 @@
       </div>
     </section>
 
-    <!-- ======================================================================
-         4. CERITA KAMI & NILAI JUAL (#cerita)
-         ====================================================================== -->
+    <!-- Cerita Kami -->
     <section id="cerita" class="py-16 sm:py-24">
       <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div class="grid items-center gap-12 lg:grid-cols-12">
@@ -917,9 +904,7 @@
       </div>
     </section>
 
-    <!-- ======================================================================
-         5. CARA PESAN & INFORMASI OPERASIONAL (#cara-pesan)
-         ====================================================================== -->
+    <!-- Cara Pesan & Informasi Toko -->
     <section id="cara-pesan" class="border-t border-borderWarm/70 bg-cream-alt/55 py-16 sm:py-24">
       <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div class="reveal mx-auto max-w-2xl text-center">
@@ -1101,9 +1086,7 @@
     </section>
   </main>
 
-  <!-- ======================================================================
-       6. FOOTER
-       ====================================================================== -->
+  <!-- Footer -->
   <footer class="border-t border-borderWarm bg-ink text-cream/90">
     <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 gap-10 md:grid-cols-12">
@@ -1193,9 +1176,7 @@
     </div>
   </footer>
 
-  <!-- ======================================================================
-       7. MODAL DETAIL PRODUK (Interaktif & Aksesibel)
-       ====================================================================== -->
+  <!-- Modal Detail Produk -->
   <div
     id="productModal"
     class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-ink/55 p-3 backdrop-blur-[3px] sm:p-6"
@@ -1344,9 +1325,7 @@
     </div>
   </div>
 
-  <!-- ======================================================================
-       8. LIGHTBOX PRATINJAU SERTIFIKAT LEGALITAS
-       ====================================================================== -->
+  <!-- Lightbox Pratinjau Sertifikat -->
   <div
     id="certModal"
     class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-ink/60 p-3 backdrop-blur-[3px] sm:p-6"

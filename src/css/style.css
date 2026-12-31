@@ -1,7 +1,4 @@
-/* ==========================================================================
-   Dodol Mangga Barokah — Custom Stylesheet
-   Palet warna hangat, tipografi editorial, dan animasi halus.
-   ========================================================================== */
+/* Dodol Mangga Barokah — Custom Stylesheet */
 
 :root {
   --bg-cream: #FDF6EC;
@@ -9,18 +6,17 @@
   --surface: #FFFBF5;
   --maroon: #8B261D;
   --maroon-dark: #6E1C15;
-  --maroon-soft: rgba(139, 38, 29, 0.08);
   --mango: #D9822B;
   --mango-gold: #E59A1B;
   --mango-gold-soft: rgba(229, 154, 27, 0.14);
   --leaf: #2E6F40;
   --leaf-dark: #235732;
-  --leaf-soft: rgba(46, 111, 64, 0.1);
   --ink: #2B1E19;
   --ink-muted: #655249;
   --border-warm: #E8D9C5;
   --shadow-soft: 0 10px 30px -12px rgba(43, 30, 25, 0.1);
-  --shadow-hover: 0 18px 36px -14px rgba(43, 30, 25, 0.16);
+  --shadow-hover: 0 16px 32px -14px rgba(43, 30, 25, 0.15);
+  --ease-ui: cubic-bezier(0.22, 1, 0.36, 1);
   --font-serif: "Playfair Display", Georgia, Cambria, serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
@@ -39,23 +35,27 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Subtle warm paper grain background accent */
-.bg-warm-grain {
-  background-image:
-    radial-gradient(circle at 12% 10%, rgba(229, 154, 27, 0.1) 0%, transparent 42%),
-    radial-gradient(circle at 88% 8%, rgba(139, 38, 29, 0.06) 0%, transparent 38%),
-    radial-gradient(circle at 75% 58%, rgba(46, 111, 64, 0.05) 0%, transparent 36%);
-}
-
-/* Thin decorative divider combining mango gold & leaf green */
+/* Section accent rule: solid mango gold bar with subtle leaf accent */
 .accent-rule {
+  position: relative;
   height: 3px;
-  width: 3rem;
+  width: 2.5rem;
   border-radius: 9999px;
-  background: linear-gradient(90deg, var(--mango-gold) 0%, var(--leaf) 100%);
+  background-color: var(--mango-gold);
 }
 
-/* Measured subtle price highlight pill */
+.accent-rule::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: calc(100% + 6px);
+  height: 3px;
+  width: 0.75rem;
+  border-radius: 9999px;
+  background-color: var(--leaf);
+}
+
+/* Subtle price highlight pill */
 .price-pill {
   display: inline-flex;
   align-items: center;
@@ -64,9 +64,10 @@ body {
   border: 1px solid rgba(229, 154, 27, 0.35);
   padding: 0.25rem 0.75rem;
   color: var(--maroon);
+  font-variant-numeric: tabular-nums;
 }
 
-/* Gentle active underline accent for desktop nav links */
+/* Desktop navbar link underline */
 .nav-link {
   position: relative;
 }
@@ -79,10 +80,10 @@ body {
   height: 2px;
   width: 100%;
   border-radius: 9999px;
-  background: linear-gradient(90deg, var(--mango-gold), var(--maroon));
+  background-color: var(--maroon);
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.2s var(--ease-ui);
 }
 
 .nav-link:hover::after,
@@ -90,11 +91,7 @@ body {
   transform: scaleX(1);
 }
 
-.font-serif-display {
-  font-family: var(--font-serif);
-}
-
-/* Sticky Navbar backdrop */
+/* Sticky navbar state */
 .navbar-scrolled {
   background-color: rgba(253, 246, 236, 0.94);
   backdrop-filter: blur(12px);
@@ -103,40 +100,43 @@ body {
   box-shadow: 0 4px 20px -12px rgba(43, 30, 25, 0.12);
 }
 
-/* Custom soft card shadow */
+/* Warm card surface & calm hover */
 .card-warm {
   background-color: var(--surface);
   border: 1px solid var(--border-warm);
   box-shadow: var(--shadow-soft);
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-              box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-              border-color 0.28s ease;
+  transition: transform 0.24s var(--ease-ui),
+              box-shadow 0.24s var(--ease-ui),
+              border-color 0.24s ease;
 }
 
 .card-warm:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 18px 36px -14px rgba(43, 30, 25, 0.16), 0 0 0 1px rgba(229, 154, 27, 0.22);
-  border-color: rgba(229, 154, 27, 0.55);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+  border-color: rgba(229, 154, 27, 0.5);
 }
 
 .card-warm .product-img {
-  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.36s var(--ease-ui);
 }
 
 .card-warm:hover .product-img {
-  transform: scale(1.045);
+  transform: scale(1.025);
 }
 
-/* Category Filter Tab */
+/* Category filter tabs */
 .filter-tab {
-  transition: all 0.22s ease;
+  transition: background-color 0.2s ease,
+              color 0.2s ease,
+              border-color 0.2s ease,
+              box-shadow 0.2s ease;
 }
 
 .filter-tab[aria-pressed="true"] {
   background-color: var(--maroon);
   color: #FFFBF5;
   border-color: var(--maroon);
-  box-shadow: 0 6px 16px -6px rgba(139, 38, 29, 0.45);
+  box-shadow: 0 6px 16px -6px rgba(139, 38, 29, 0.38);
 }
 
 .filter-tab[aria-pressed="false"] {
@@ -150,17 +150,17 @@ body {
   color: var(--maroon);
 }
 
-/* Focus visible accessibility ring */
+/* Accessible focus ring */
 :focus-visible {
   outline: 2px solid var(--maroon);
   outline-offset: 2px;
 }
 
-/* Hero subtle entrance animation */
+/* Single load entrance & scroll reveal */
 @keyframes fadeSlideUp {
   from {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(14px);
   }
   to {
     opacity: 1;
@@ -169,32 +169,22 @@ body {
 }
 
 .animate-hero {
-  animation: fadeSlideUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: fadeSlideUp 0.6s var(--ease-ui) both;
 }
 
-.animate-hero-delay-1 {
-  animation-delay: 0.08s;
-}
+.animate-hero-delay-1 { animation-delay: 0.06s; }
+.animate-hero-delay-2 { animation-delay: 0.12s; }
+.animate-hero-delay-3 { animation-delay: 0.18s; }
 
-.animate-hero-delay-2 {
-  animation-delay: 0.16s;
-}
-
-.animate-hero-delay-3 {
-  animation-delay: 0.24s;
-}
-
-/* Card reveal animation */
 .card-enter {
-  animation: fadeSlideUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: fadeSlideUp 0.38s var(--ease-ui) both;
 }
 
-/* Scroll reveal utility */
 .reveal {
   opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-              transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateY(16px);
+  transition: opacity 0.55s var(--ease-ui),
+              transform 0.55s var(--ease-ui);
 }
 
 .reveal.is-visible {
@@ -202,11 +192,11 @@ body {
   transform: translateY(0);
 }
 
-/* Modal animation */
+/* Modals */
 .modal-backdrop {
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.24s ease;
+  transition: opacity 0.2s ease;
 }
 
 .modal-backdrop.is-open {
@@ -216,9 +206,9 @@ body {
 
 .modal-panel {
   opacity: 0;
-  transform: translateY(18px) scale(0.98);
-  transition: opacity 0.26s cubic-bezier(0.22, 1, 0.36, 1),
-              transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateY(14px) scale(0.985);
+  transition: opacity 0.24s var(--ease-ui),
+              transform 0.24s var(--ease-ui);
 }
 
 .modal-backdrop.is-open .modal-panel {
@@ -226,7 +216,6 @@ body {
   transform: translateY(0) scale(1);
 }
 
-/* Scrollbar polish inside modal */
 .modal-scroll::-webkit-scrollbar {
   width: 6px;
 }
@@ -296,16 +285,33 @@ body {
   pointer-events: none;
 }
 
-/* Mobile horizontal scrollbar hiding */
+/* Utilities */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
 
-/* Respect reduced motion preference */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.map-frame {
+  border: 0;
+  filter: saturate(0.92) contrast(0.99);
+  transition: filter 0.25s ease;
+}
+
+.map-frame:hover {
+  filter: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html,
   .cert-carousel-track {
@@ -324,37 +330,4 @@ body {
     transform: none !important;
     opacity: 1 !important;
   }
-}
-
-/* Subtle decorative float for hero accent badge */
-@keyframes gentleFloat {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-5px);
-  }
-}
-
-.float-gentle {
-  animation: gentleFloat 4.5s ease-in-out infinite;
-}
-
-/* Line clamp helper */
-.line-clamp-2 {
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-/* Google Maps responsive frame */
-.map-frame {
-  border: 0;
-  filter: saturate(0.92) contrast(0.99);
-  transition: filter 0.3s ease;
-}
-
-.map-frame:hover {
-  filter: none;
 }
